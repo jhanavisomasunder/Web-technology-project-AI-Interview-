@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | AI Interview Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/pages.css">
+</head>
+<body>
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="background: transparent; border: none; box-shadow: none;">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-robot"></i> AI Interview Pro
+        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="glass-card auth-card animate-fade-in">
+            <div class="auth-header">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <h2>Create Account</h2>
+                <p class="text-secondary mt-2">Join AI Interview Pro to start practicing.</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="you@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full" style="padding: 0.875rem; margin-top: 1rem;">Register</button>
+                
+                <div style="margin: 1.5rem 0; text-align: center; color: var(--text-secondary); position: relative;">
+                    <hr style="border-color: var(--border-color); border-style: solid; border-width: 1px 0 0 0;">
+                    <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--surface-color); padding: 0 1rem; font-size: 0.875rem;">Or continue with</span>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" id="reg-google-login-btn" class="btn btn-secondary w-full"><i class="fa-brands fa-google"></i> Google</button>
+                    <button type="button" id="reg-github-login-btn" class="btn btn-secondary w-full"><i class="fa-brands fa-github"></i> GitHub</button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

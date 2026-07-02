@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Pro | Practice Tech & HR Interviews</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/pages.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-robot"></i> AI Interview Pro
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="login.html" class="btn btn-secondary">Log In</a>
+            <a href="login.html" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content animate-fade-in">
+            <div class="badge badge-primary mb-2">v2.0 Beta Live Now</div>
+            <h1 class="hero-title">AI Powered <br><span class="gradient-text">Interview Practice</span> Platform</h1>
+            <p class="hero-subtitle">Practice technical, HR, and behavioral interviews with real-time AI-generated feedback. Prepare confidently and land your dream job.</p>
+            <div class="hero-actions">
+                <a href="dashboard.html" class="btn btn-primary btn-lg">Start Practicing Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#features" class="btn btn-glass btn-lg">View Features</a>
+            </div>
+            
+            <div class="mt-4 text-secondary">
+                <small>Trusted by students from top universities worldwide.</small>
+            </div>
+        </div>
+        <div class="hero-visuals animate-fade-in delay-2">
+            <!-- Simulated floating 3D/AI graphic -->
+            <div class="glass-panel floating-element" style="width: 400px; height: 350px; display: flex; flex-direction: column; padding: 1.5rem; position: relative;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; color: white;"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <div style="font-weight: 600;">System Design Interview</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">Senior Engineer Role</div>
+                    </div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="background: var(--bg-color); padding: 0.8rem; border-radius: 0.5rem; font-size: 0.9rem; align-self: flex-start; max-width: 80%;">How would you design a rate limiter?</div>
+                    <div style="background: rgba(99,102,241,0.1); color: var(--primary-color); padding: 0.8rem; border-radius: 0.5rem; font-size: 0.9rem; align-self: flex-end; max-width: 80%;">I would use a Token Bucket algorithm with Redis...</div>
+                </div>
+                <div style="position: absolute; bottom: -20px; right: -20px; background: var(--success-color); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: bold; box-shadow: var(--shadow-lg); animation: float 5s ease-in-out infinite reverse;">
+                    Score: 92/100
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <h2 class="section-title">Why Choose <span class="gradient-text">AI Interview Pro</span>?</h2>
+        <div class="features-grid">
+            <div class="glass-card feature-card">
+                <i class="fa-solid fa-brain feature-icon"></i>
+                <h3>Adaptive AI Scenarios</h3>
+                <p class="text-secondary mt-2">Questions adapt based on your responses, creating a realistic interview flow tailored to your chosen role.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <i class="fa-solid fa-chart-line feature-icon"></i>
+                <h3>Real-time Analytics</h3>
+                <p class="text-secondary mt-2">Get instant feedback on your tone, pace, keyword usage, and technical accuracy with actionable insights.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <i class="fa-solid fa-code feature-icon"></i>
+                <h3>Tech & HR Modes</h3>
+                <p class="text-secondary mt-2">Practice coding algorithms in a built-in IDE or refine your behavioral stories with our STAR method analyzer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section glass-panel" style="margin: 0 5% 5rem;">
+        <div class="stat-item">
+            <h3>10k+</h3>
+            <p>Mock Interviews</p>
+        </div>
+        <div class="stat-item">
+            <h3>95%</h3>
+            <p>Placement Rate</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Tech Roles Covered</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>AI Availability</p>
+        </div>
+    </section>
+
+    <!-- Global Chatbot Popup (Injected via JS) -->
+    <div id="chatbot-root"></div>
+
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

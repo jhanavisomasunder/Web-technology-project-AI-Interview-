@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | AI Interview Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/pages.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-robot"></i> AI Interview Pro
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#features">Features</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero animate-fade-in">
+        <h1 class="hero-title mb-2">Our <span class="gradient-text">Mission</span></h1>
+        <p class="about-content">
+            We believe that every candidate deserves a fair chance to showcase their true potential. 
+            AI Interview Pro was built to democratize access to high-quality interview preparation, 
+            combining cutting-edge generative AI with industry best practices to provide actionable feedback, 
+            reduce anxiety, and help you land your dream job.
+        </p>
+    </section>
+
+    <!-- Tech Stack Section (Great for Portfolios) -->
+    <section class="features-section">
+        <h2 class="section-title">Built with Modern Tech</h2>
+        <div class="features-grid" style="max-width: 900px; margin: 0 auto;">
+            <div class="glass-card feature-card animate-fade-in delay-1">
+                <i class="fa-brands fa-html5 feature-icon" style="color: #e34f26;"></i>
+                <h3>HTML5 & CSS3</h3>
+                <p class="text-secondary mt-2">Semantic markup with modern glassmorphism UI, CSS variables, and fully responsive layouts.</p>
+            </div>
+            <div class="glass-card feature-card animate-fade-in delay-2">
+                <i class="fa-brands fa-js feature-icon" style="color: #f7df1e;"></i>
+                <h3>Vanilla JS</h3>
+                <p class="text-secondary mt-2">Lightweight, fast, and interactive DOM manipulation without heavy frameworks.</p>
+            </div>
+            <div class="glass-card feature-card animate-fade-in delay-3">
+                <i class="fa-brands fa-python feature-icon" style="color: #3776ab;"></i>
+                <h3>Flask Ready</h3>
+                <p class="text-secondary mt-2">Clean architecture ready to be integrated with a Python Flask backend for dynamic AI routing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Chatbot Popup -->
+    <div id="chatbot-root"></div>
+
+    <script src="../static/js/main.js"></script>
+</body>
+</html>

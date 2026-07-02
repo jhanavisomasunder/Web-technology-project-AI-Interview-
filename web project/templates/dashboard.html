@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Interview Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-robot"></i> AI Interview Pro
+        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <div style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <div id="nav-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                    U
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-target="view-dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="#" class="sidebar-link" data-target="view-history"><i class="fa-solid fa-history"></i> History</a>
+                <a href="#" class="sidebar-link" data-target="view-analytics"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <a href="#" class="sidebar-link" data-target="view-resume"><i class="fa-solid fa-file-lines"></i> Resume/ATS</a>
+                <a href="#" class="sidebar-link" data-target="view-achievements"><i class="fa-solid fa-medal"></i> Achievements</a>
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+                <a href="index.html" class="sidebar-link" style="color: var(--danger-color);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main animate-fade-in">
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view-section active" style="display: block;">
+                <!-- Welcome Card -->
+            <div class="glass-card welcome-card">
+                <div class="welcome-info">
+                    <h2 id="welcome-text">Welcome back! 👋</h2>
+                    <p class="text-secondary">Ready to ace your next technical interview?</p>
+                </div>
+                <div class="streak-tracker glass-panel" style="padding: 0.5rem 1rem;">
+                    <i class="fa-solid fa-fire"></i> 5 Day Streak!
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <h3 class="mt-4 mb-2">Practice Categories</h3>
+            <div class="category-grid">
+                <a href="interview.html?type=technical" class="glass-card category-card">
+                    <div class="category-icon"><i class="fa-solid fa-code"></i></div>
+                    <h4>Technical</h4>
+                    <p class="text-secondary" style="font-size: 0.8rem;">Algorithms & Data Structures</p>
+                </a>
+                <a href="interview.html?type=hr" class="glass-card category-card">
+                    <div class="category-icon" style="color: var(--accent-color); background: rgba(236,72,153,0.1);"><i class="fa-solid fa-users"></i></div>
+                    <h4>HR / Behavioral</h4>
+                    <p class="text-secondary" style="font-size: 0.8rem;">Leadership & Culture Fit</p>
+                </a>
+                <a href="interview.html?type=communication" class="glass-card category-card">
+                    <div class="category-icon" style="color: var(--warning-color); background: rgba(245,158,11,0.1);"><i class="fa-solid fa-comments"></i></div>
+                    <h4>Communication</h4>
+                    <p class="text-secondary" style="font-size: 0.8rem;">Articulation & Clarity</p>
+                </a>
+                <a href="interview.html?type=aptitude" class="glass-card category-card">
+                    <div class="category-icon" style="color: var(--success-color); background: rgba(16,185,129,0.1);"><i class="fa-solid fa-brain"></i></div>
+                    <h4>Aptitude</h4>
+                    <p class="text-secondary" style="font-size: 0.8rem;">Logical & Quant Reasoning</p>
+                </a>
+            </div>
+
+            <!-- Grid Layout for Charts & Schedule -->
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <h3>Performance Analytics</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="glass-card">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon"><i class="fa-solid fa-check"></i></div>
+                            <div class="activity-details">
+                                <h4>React.js Interview</h4>
+                                <p>Score: 85/100 • 2 days ago</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon" style="color: var(--warning-color); background: rgba(245,158,11,0.1);"><i class="fa-solid fa-check"></i></div>
+                            <div class="activity-details">
+                                <h4>Behavioral Mock</h4>
+                                <p>Score: 72/100 • 4 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4 mb-2">Schedule Mock</h3>
+                    <div class="calendar-ui glass-panel" style="padding: 1rem;">
+                        <div class="calendar-header">
+                            <button id="prev-month-btn" class="btn btn-secondary" style="padding: 0.25rem 0.5rem;"><i class="fa-solid fa-chevron-left"></i></button>
+                            <strong id="calendar-month-year">May 2026</strong>
+                            <button id="next-month-btn" class="btn btn-secondary" style="padding: 0.25rem 0.5rem;"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <div class="calendar-day text-secondary">M</div><div class="calendar-day text-secondary">T</div><div class="calendar-day text-secondary">W</div><div class="calendar-day text-secondary">T</div><div class="calendar-day text-secondary">F</div><div class="calendar-day text-secondary">S</div><div class="calendar-day text-secondary">S</div>
+                        </div>
+                        <select id="schedule-type" class="mt-3" style="width:100%; padding:0.6rem 0.75rem; border-radius:var(--border-radius-sm); border:1px solid var(--border-color); background:var(--bg-color); color:var(--text-primary); font-family:inherit; font-size:0.95rem; outline:none;">
+                            <option value="technical">Technical</option>
+                            <option value="hr">HR / Behavioral</option>
+                            <option value="communication">Communication</option>
+                            <option value="aptitude">Aptitude</option>
+                        </select>
+                        <button id="schedule-btn" class="btn btn-primary w-full mt-4">Schedule Interview</button>
+                    </div>
+
+                    <!-- Scheduled Interviews List -->
+                    <div id="scheduled-list-wrap" style="margin-top:1.5rem;">
+                        <h3 class="mb-2">Scheduled Interviews</h3>
+                        <div id="scheduled-list"></div>
+                        <p id="scheduled-empty" class="text-secondary" style="font-size:0.875rem;">No interviews scheduled yet.</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <!-- Placeholder Views -->
+            <div id="view-history" class="view-section" style="display: none;">
+                <h2>Interview History</h2>
+                <p class="text-secondary mt-1 mb-4">A log of all completed practice sessions.</p>
+                <div id="history-container"></div>
+                <div id="history-empty" class="glass-card mt-4" style="display:none;">
+                    <p class="text-secondary">You haven't completed any interviews yet. Start one from the Dashboard!</p>
+                </div>
+            </div>
+            
+            <div id="view-analytics" class="view-section" style="display: none;">
+                <h2>Analytics</h2>
+                <p class="text-secondary mt-1 mb-4">Your performance breakdown across all practice sessions.</p>
+
+                <!-- Summary Stat Cards -->
+                <div id="analytics-stats" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:1rem; margin-bottom:2rem;"></div>
+
+                <div class="dashboard-grid">
+                    <!-- Score Trend -->
+                    <div class="glass-card">
+                        <h3>Score Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="analyticsTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Category Breakdown -->
+                    <div class="glass-card">
+                        <h3>Category Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="analyticsCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="analytics-empty" class="glass-card mt-4" style="display:none;">
+                    <p class="text-secondary">No interview data yet. Complete at least one practice session to see your analytics!</p>
+                </div>
+            </div>
+            
+            <div id="view-resume" class="view-section" style="display: none;">
+                <h2>Resume / ATS Analysis</h2>
+                <div class="glass-card mt-4">
+                    <p class="text-secondary mb-4">Upload your resume to check its ATS score and get actionable feedback.</p>
+                    
+                    <div class="upload-zone" id="resume-upload-zone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3 class="mb-2">Drag & Drop your Resume</h3>
+                        <p class="text-secondary mb-4">Supported formats: PDF, DOCX (Max 5MB)</p>
+                        <button class="btn btn-primary" onclick="document.getElementById('resume-file').click()">Browse Files</button>
+                        <input type="file" id="resume-file" accept=".pdf,.docx">
+                    </div>
+
+                    <div id="ats-loading" style="display: none; text-align: center; padding: 2rem 0;">
+                        <div class="loader" style="margin: 0 auto 1rem;"></div>
+                        <h4 style="color: var(--primary-color);">Analyzing keywords and formatting...</h4>
+                    </div>
+
+                    <div id="ats-results" class="ats-results mt-4">
+                        <h3 class="text-center mb-4">Analysis Complete</h3>
+                        <div class="ats-score-circle">
+                            <div class="ats-score-inner" id="ats-score-val">82</div>
+                        </div>
+                        <h4 class="text-center mb-4" id="ats-score-text">Good match for Software Engineer roles!</h4>
+                        
+                        <div class="dashboard-grid" style="margin-top: 0;">
+                            <div class="glass-card" style="padding: 1rem;">
+                                <h4><i class="fa-solid fa-circle-check" style="color: var(--success-color);"></i> Strengths</h4>
+                                <ul class="mt-2 text-secondary" style="margin-left: 1.5rem; font-size: 0.9rem;">
+                                    <li class="mb-1">Strong action verbs used.</li>
+                                    <li class="mb-1">Good keyword match for React, Node.js.</li>
+                                    <li>Clear formatting and parsable sections.</li>
+                                </ul>
+                            </div>
+                            <div class="glass-card" style="padding: 1rem;">
+                                <h4><i class="fa-solid fa-circle-xmark" style="color: var(--danger-color);"></i> Improvements</h4>
+                                <ul class="mt-2 text-secondary" style="margin-left: 1.5rem; font-size: 0.9rem;">
+                                    <li class="mb-1">Missing metrics in experience bullets.</li>
+                                    <li>Consider adding a dedicated 'Projects' section.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="view-achievements" class="view-section" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Achievements & Certificates</h2>
+                    <button class="btn btn-primary" onclick="document.getElementById('cert-file').click()"><i class="fa-solid fa-plus"></i> Upload Certificate</button>
+                    <input type="file" id="cert-file" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+                </div>
+                
+                <div class="achievements-grid" id="achievements-container">
+                    <!-- Default mock achievement -->
+                    <div class="achievement-card">
+                        <div class="achievement-icon"><i class="fa-solid fa-fire"></i></div>
+                        <h4>5-Day Streak</h4>
+                        <p class="text-secondary" style="font-size: 0.85rem;">Completed interviews 5 days in a row.</p>
+                        <span class="badge badge-warning" style="margin-top: auto; font-size: 0.75rem; background: rgba(245, 158, 11, 0.2); color: var(--warning-color); padding: 0.25rem 0.5rem; border-radius: 4px;">Platform Badge</span>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script src="../static/js/main.js"></script>
+    <script src="../static/js/dashboard.js"></script>
+</body>
+</html>

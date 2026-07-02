@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Feedback | AI Interview Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/base.css">
+    <link rel="stylesheet" href="../static/css/interview.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="dashboard.html" class="nav-brand">
+            <i class="fa-solid fa-robot"></i> AI Interview Pro
+        </a>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="feedback-container">
+        <div class="score-header animate-fade-in">
+            <h1 class="mb-2">Interview Complete! 🎉</h1>
+            <p class="text-secondary mb-4">Here is your detailed AI-generated analysis.</p>
+            
+            <div class="score-circle">
+                <div class="score-inner" id="final-score">85</div>
+            </div>
+            <h3 id="performance-title">Excellent Performance</h3>
+            <p class="text-secondary mt-2" id="performance-desc">You scored better than 78% of candidates for the Senior Engineer role.</p>
+        </div>
+
+        <div class="feedback-grid">
+            <!-- Strengths and Weaknesses -->
+            <div class="glass-card animate-fade-in delay-1">
+                <h3><i class="fa-solid fa-bolt" style="color: var(--warning-color);"></i> Analysis</h3>
+                
+                <h4 class="mt-4 mb-2">Strengths</h4>
+                <ul class="feedback-list strength">
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Technical Accuracy:</strong> Strong understanding of system design concepts, especially caching and database sharding.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> <strong>Clarity:</strong> Spoke clearly and confidently without using too many filler words.</li>
+                </ul>
+
+                <h4 class="mt-4 mb-2">Areas for Improvement</h4>
+                <ul class="feedback-list weakness">
+                    <li><i class="fa-solid fa-circle-xmark"></i> <strong>Pacing:</strong> Spoke a bit too fast during the explanation of the Token Bucket algorithm.</li>
+                    <li><i class="fa-solid fa-circle-xmark"></i> <strong>Completeness:</strong> Missed mentioning security considerations like DDoS protection in the rate limiter design.</li>
+                </ul>
+            </div>
+
+            <!-- Detailed Question Feedback -->
+            <div class="glass-card animate-fade-in delay-2" id="question-review-container">
+                <h3><i class="fa-solid fa-magnifying-glass-chart" style="color: var(--primary-color);"></i> Question Review</h3>
+                <!-- Content injected via JS -->
+            </div>
+
+            <!-- Charts -->
+            <div class="glass-card animate-fade-in delay-3" style="grid-column: 1 / -1;">
+                <h3><i class="fa-solid fa-chart-radar" style="color: var(--accent-color);"></i> Skill Breakdown</h3>
+                <div style="height: 300px; width: 100%; display: flex; justify-content: center;">
+                    <canvas id="feedbackRadarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/main.js"></script>
+    <script>
+        // Dynamic Data Population
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for mock score from interview
+            const savedScore = localStorage.getItem('last_interview_score');
+            const interviewType = localStorage.getItem('last_interview_type');
+            const scoreElement = document.getElementById('final-score');
+            const paceFeedback = localStorage.getItem('pace_analysis_feedback');
+            const isGenuineStr = localStorage.getItem('pace_analysis_genuine');
+            
+            let finalScore = 85; // default fallback
+            if (savedScore && scoreElement) {
+                finalScore = parseInt(savedScore);
+                
+                const titleEl = document.getElementById('performance-title');
+                const descEl = document.getElementById('performance-desc');
+
+                // Animate score counting up to percentage
+                let current = 0;
+                const isPass = finalScore >= 60;
+                
+                // Add Pass/Fail Label under the score circle
+                let passLabel = document.createElement('div');
+                passLabel.style.fontSize = "1.75rem";
+                passLabel.style.fontWeight = "800";
+                passLabel.style.marginTop = "-0.5rem";
+                passLabel.style.marginBottom = "1rem";
+                passLabel.style.color = isPass ? "var(--success-color)" : "var(--danger-color)";
+                passLabel.innerText = isPass ? "PASS" : "FAIL";
+                
+                const scoreCircle = document.querySelector('.score-circle');
+                if (scoreCircle) {
+                    scoreCircle.parentNode.insertBefore(passLabel, scoreCircle.nextSibling);
+                    // Adjust circle gradient
+                    scoreCircle.style.background = isPass ? 
+                        `conic-gradient(var(--success-color) ${finalScore}%, var(--border-color) 0)` : 
+                        `conic-gradient(var(--danger-color) ${finalScore}%, var(--border-color) 0)`;
+                    scoreElement.style.color = isPass ? "var(--success-color)" : "var(--danger-color)";
+                }
+
+                const interval = setInterval(() => {
+                    if (current >= finalScore) {
+                        clearInterval(interval);
+                        scoreElement.innerText = finalScore + "%";
+                        
+                        // Update text based on score
+                        if (titleEl && descEl) {
+                            if (finalScore >= 80) {
+                                titleEl.innerText = "Excellent Performance";
+                                descEl.innerText = `You scored an average of ${finalScore}% across all questions. Great job!`;
+                            } else if (finalScore >= 60) {
+                                titleEl.innerText = "Good Effort";
+                                descEl.innerText = `You passed with an average of ${finalScore}%. Keep practicing!`;
+                            } else {
+                                titleEl.innerText = "Needs Improvement";
+                                descEl.innerText = "You missed key details on several questions. Review the feedback and try again.";
+                            }
+                        }
+                    } else {
+                        current += 2;
+                        scoreElement.innerText = (current > finalScore ? finalScore : current) + "%";
+                    }
+                }, 20);
+            }
+
+            // Dynamically populate Question Review
+            const fullResultsStr = localStorage.getItem('interview_full_results');
+            const reviewContainer = document.getElementById('question-review-container');
+            if (fullResultsStr && reviewContainer) {
+                const results = JSON.parse(fullResultsStr);
+                
+                results.forEach((res, index) => {
+                    const isPass = res.isPass;
+                    const badgeColor = isPass ? 'var(--success-color)' : 'var(--danger-color)';
+                    const badgeText = isPass ? 'Correct / Passed' : 'Needs Improvement';
+                    const iconClass = isPass ? 'fa-check' : 'fa-xmark';
+                    
+                    const itemHTML = `
+                        <div class="mt-4" style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <p class="text-secondary" style="font-size: 0.875rem;">Question ${index + 1}</p>
+                                <span class="badge" style="font-size: 0.75rem; background: ${badgeColor}; color: white;"><i class="fa-solid ${iconClass}"></i> ${badgeText}</span>
+                            </div>
+                            <p style="font-weight: 500; margin-top: 0.5rem;">${res.question}</p>
+                            
+                            <div style="margin-top: 1rem;">
+                                <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 0.25rem;">Your Answer:</p>
+                                <p style="font-size: 0.95rem; font-style: italic; background: rgba(0,0,0,0.2); padding: 0.75rem; border-radius: var(--border-radius-sm); border-left: 2px solid var(--border-color);">${res.userAnswer || 'No answer provided.'}</p>
+                            </div>
+                            
+                            <div style="margin-top: 1rem; padding: 0.75rem; border-radius: var(--border-radius-sm); background: ${isPass ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)'}; border-left: 3px solid ${badgeColor};">
+                                <p style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">AI Feedback:</p>
+                                <p style="font-size: 0.9rem;">${res.feedback}</p>
+                            </div>
+                            
+                            <div class="suggested-answer" style="margin-top: 1rem;">
+                                <strong>Suggested Answer / Approach:</strong>
+                                <p style="margin-top: 0.5rem; font-size: 0.9rem;">${res.suggestedAnswer}</p>
+                            </div>
+                        </div>
+                    `;
+                    reviewContainer.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            }
+
+            // Inject Pace Feedback
+            if (paceFeedback && isGenuineStr !== null) {
+                const isGenuine = isGenuineStr === 'true';
+                const analysisCard = document.querySelector('.feedback-grid .glass-card');
+                if (analysisCard) {
+                    const iconClass = isGenuine ? "fa-circle-check" : "fa-circle-xmark";
+                    const listItem = `<li><i class="fa-solid ${iconClass}"></i> <strong>Authenticity:</strong> ${paceFeedback}</li>`;
+                    
+                    if (isGenuine) {
+                        const strengthList = analysisCard.querySelector('.strength');
+                        if (strengthList) strengthList.insertAdjacentHTML('beforeend', listItem);
+                    } else {
+                        const weaknessList = analysisCard.querySelector('.weakness');
+                        if (weaknessList) weaknessList.insertAdjacentHTML('beforeend', listItem);
+                    }
+                }
+            }
+
+            // Radar Chart Logic
+            const ctx = document.getElementById('feedbackRadarChart');
+            if (ctx) {
+                const style = getComputedStyle(document.body);
+                const primaryColor = style.getPropertyValue('--primary-color').trim() || '#6366f1';
+                const textColor = style.getPropertyValue('--text-primary').trim() || '#1e293b';
+                
+                // Adjust radar data slightly based on overall score to make it dynamic
+                const techScore = finalScore;
+                const commScore = Math.max(60, finalScore - 5);
+                const probScore = Math.max(65, finalScore - 2);
+                const confScore = Math.max(60, finalScore - 10);
+                const paceScore = Math.max(50, finalScore - 20);
+
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Technical Knowledge', 'Communication', 'Problem Solving', 'Confidence', 'Pacing'],
+                        datasets: [{
+                            label: 'Your Score',
+                            data: [techScore, commScore, probScore, confScore, paceScore],
+                            backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                            borderColor: primaryColor,
+                            pointBackgroundColor: primaryColor,
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: primaryColor
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: { color: 'rgba(100, 116, 139, 0.2)' },
+                                grid: { color: 'rgba(100, 116, 139, 0.2)' },
+                                pointLabels: { color: textColor, font: { family: 'Inter', size: 14 } },
+                                ticks: { display: false, min: 0, max: 100 }
+                            }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
